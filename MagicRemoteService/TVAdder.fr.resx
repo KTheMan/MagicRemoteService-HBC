@@ -117,11 +117,18 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="btnConfirm.Text" xml:space="preserve">
-    <value>Valider</value>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="labKeyServer.Text" xml:space="preserve">
+    <value>Vous devez activez l'option "Key Server" dans l'application "Developer mode" sur la TV avant de valider.</value>
   </data>
-  <data name="btnCancel.Text" xml:space="preserve">
-    <value>Annuler</value>
+  <data name="labPrivateKey.Text" xml:space="preserve">
+    <value>Fichier de clé privée</value>
+  </data>
+  <data name="labPassphrase.Text" xml:space="preserve">
+    <value>Phrase secrète</value>
+  </data>
+  <data name="labName.Text" xml:space="preserve">
+    <value>Nom</value>
   </data>
   <data name="labIP.Text" xml:space="preserve">
     <value>Adresse IP</value>
@@ -132,19 +139,13 @@
   <data name="labPassword.Text" xml:space="preserve">
     <value>Mot de passe</value>
   </data>
-  <data name="labPassphrase.Text" xml:space="preserve">
-    <value>Phrase secrète</value>
-  </data>
-  <data name="labPrivateKey.Text" xml:space="preserve">
-    <value>Fichier de clé privée</value>
-  </data>
-  <data name="labName.Text" xml:space="preserve">
-    <value>Nom</value>
-  </data>
   <data name="cbAdvanced.Text" xml:space="preserve">
     <value>Avancé</value>
   </data>
-  <data name="labKeyServer.Text" xml:space="preserve">
-    <value>Vous devez activez l'option "Key Server" dans l'application "Developer mode" sur la TV avant de valider.</value>
+  <data name="btnConfirm.Text" xml:space="preserve">
+    <value>Valider</value>
+  </data>
+  <data name="btnCancel.Text" xml:space="preserve">
+    <value>Annuler</value>
   </data>
 </root>

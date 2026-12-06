@@ -266,6 +266,7 @@ namespace MagicRemoteService {
 			this.AcceptButton = this.btnConfirm;
 			resources.ApplyResources(this, "$this");
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+			this.CancelButton = this.btnCancel;
 			this.Controls.Add(this.cbAdvanced);
 			this.Controls.Add(this.btnCancel);
 			this.Controls.Add(this.btnConfirm);

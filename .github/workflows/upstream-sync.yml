@@ -1,0 +1,62 @@
+name: Check for upstream commits
+
+on:
+  schedule:
+    - cron: '23 14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: upstream-sync
+
+jobs:
+  open-review:
+    if: github.repository == 'KTheMan/MagicRemoteService-HBC' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the fork
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Open or update the upstream sync PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          upstream_ref=refs/remotes/upstream/master
+          review_branch=automation/upstream-master
+          git fetch --no-tags https://github.com/Cathwyler/MagicRemoteService.git \
+            "refs/heads/master:$upstream_ref"
+
+          if git merge-base --is-ancestor "$upstream_ref" HEAD; then
+            echo "The fork already contains all upstream commits."
+            exit 0
+          else
+            status=$?
+            if [ "$status" -ne 1 ]; then
+              exit "$status"
+            fi
+          fi
+
+          # A regular push keeps review commits intact if someone edits the branch.
+          git push --no-follow-tags origin "$upstream_ref:refs/heads/$review_branch"
+
+          existing_pr=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" \
+            -f state=open -f base=master -f head="$GITHUB_REPOSITORY_OWNER:$review_branch" \
+            --jq '.[0].html_url // empty')
+          if [ -n "$existing_pr" ]; then
+            echo "Upstream sync PR: $existing_pr"
+            exit 0
+          fi
+
+          gh pr create --repo "$GITHUB_REPOSITORY" --base master --head "$review_branch" \
+            --title "Sync upstream MagicRemoteService commits" --body-file - <<'BODY'
+          Brings the latest commits from Cathwyler/MagicRemoteService into the fork for review.
+
+          Review the Homebrew TV app and service, and verify the Windows installer before releasing. Use **Create a merge commit** to preserve upstream commit history so the next scheduled check recognizes the sync.
+
+          The release workflow runs when you push a version tag.
+          BODY
